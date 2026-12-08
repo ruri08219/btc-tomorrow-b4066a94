@@ -8,6 +8,9 @@ Stdlib only. No network, no clock, no files outside the repository.
 
 import os
 
+# Gate: entry must be 1-MAX_CHARS chars (bounty limit).
+MAX_CHARS = 400
+
 ENTRY = (
     "Bitcoin fades toward $45,000 on 9 December as traders de-risk ahead of "
     "the Fed\u2019s rate decision, with a 25bp hike to 4.00\u20134.25% expected; "
@@ -23,8 +26,8 @@ def main():
     )
     os.makedirs(out_dir, exist_ok=True)
     text = ENTRY
-    if not 1 <= len(text) <= 400:
-        raise SystemExit(f"entry must be 1-400 chars, got {len(text)}")
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise SystemExit(f"entry must be 1-{MAX_CHARS} chars, got {len(text)}")
     tmp_path = os.path.join(out_dir, ".entry.txt.tmp")
     final_path = os.path.join(out_dir, "entry.txt")
     with open(tmp_path, "w", encoding="utf-8", newline="\n") as f:
